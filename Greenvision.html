@@ -2321,21 +2321,23 @@
       forumStatusBox.style.color = isError ? '#cf1322' : 'var(--primary)';
     }
 
+    // 使用 Unicode 转义保存审核规则，避免不友善词语以明文出现在网页源码中。
+    // 数据库触发器仍会执行服务端复核，前端检查仅用于即时提示。
     const forumSensitivePatterns = [
-      /傻\s*[逼屄比b]/i,
-      /煞\s*笔/i,
-      /操\s*你\s*妈/i,
-      /草\s*你\s*妈/i,
-      /艹\s*你\s*妈/i,
-      /操\s*你/i,
-      /草\s*你/i,
-      /妈\s*的/i,
-      /他\s*妈\s*的/i,
-      /你\s*妈\s*死/i,
-      /死\s*全\s*家/i,
-      /滚\s*蛋/i,
-      /贱\s*人/i,
-      /狗\s*娘\s*养/i
+      /\u50bb\s*[\u903c\u5c44\u6bd4b]/i,
+      /\u715e\s*\u7b14/i,
+      /\u64cd\s*\u4f60\s*\u5988/i,
+      /\u8349\s*\u4f60\s*\u5988/i,
+      /\u8279\s*\u4f60\s*\u5988/i,
+      /\u64cd\s*\u4f60/i,
+      /\u8349\s*\u4f60/i,
+      /\u5988\s*\u7684/i,
+      /\u4ed6\s*\u5988\s*\u7684/i,
+      /\u4f60\s*\u5988\s*\u6b7b/i,
+      /\u6b7b\s*\u5168\s*\u5bb6/i,
+      /\u6eda\s*\u86cb/i,
+      /\u8d31\s*\u4eba/i,
+      /\u72d7\s*\u5a18\s*\u517b/i
     ];
 
     function normalizeForumModerationText(value) {
@@ -2718,8 +2720,49 @@
       '联系方式': 'Contact',
       '如何参与': 'How to Join',
       '隐私保护': 'Privacy Protection',
-      '碳中和相关政策': 'Carbon Neutrality Policies'
-      ,
+      '碳中和相关政策': 'Carbon Neutrality Policies',
+      '绿色生态大数据': 'Green Ecological Data',
+      '绿视率与城市绿化：': 'Green View Index and Urban Greening:',
+      'Treepedia 项目；Kumakoshi et al. 2020《Standardized Green View Index and Quantification of Different Metrics of Urban Green Vegetation》；Sensors 2024 城市绿量语义分割综述。': 'Treepedia; Kumakoshi et al. (2020), “Standardized Green View Index and Quantification of Different Metrics of Urban Green Vegetation”; and a 2024 Sensors review of semantic segmentation for urban greenery.',
+      '语义分割与模型：': 'Semantic Segmentation and Models:',
+      'Chen et al. 2017《Rethinking Atrous Convolution for Semantic Image Segmentation》；Chen et al. 2018《Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation》。': 'Chen et al. (2017), “Rethinking Atrous Convolution for Semantic Image Segmentation”; Chen et al. (2018), “Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation.”',
+      '碳汇与生态效益：': 'Carbon Sequestration and Ecological Benefits:',
+      'USDA Forest Service i-Tree；Nowak & Crane 2002《Carbon storage and sequestration by urban trees in the USA》；U.S. National Park Service 关于城市森林碳储量的说明。': 'USDA Forest Service i-Tree; Nowak & Crane (2002), “Carbon Storage and Sequestration by Urban Trees in the USA”; and U.S. National Park Service guidance on carbon storage in urban forests.',
+      '中国政策与标准趋势：': 'Chinese Policies and Standards:',
+      '住房城乡建设部《关于促进城市园林绿化事业健康发展的指导意见》；国家林业和草原局关于湖北宜昌建立城市绿地碳汇计量监测地方标准的报道。': 'Guidance from the Ministry of Housing and Urban-Rural Development on healthy urban landscaping development; and a National Forestry and Grassland Administration report on Yichang’s local standard for measuring and monitoring carbon sinks in urban green spaces.',
+      '*声明：所有测算结果属于理想环境下的教学展示与功能论证数据，仅供个人碳中和意识培养参考，请勿用于正式的林区碳交易凭证。': '*Disclaimer: All results are instructional estimates under simplified assumptions. They are for education and feature demonstration only and must not be used as official forest carbon-trading evidence.',
+      'GreenVision 是一个致力于推动城市绿化和碳中和的开源项目。我们的目标是通过智能算法和数据分析，为城市规划者和环保爱好者提供科学的绿化建议，助力实现碳达峰和碳中和目标。': 'GreenVision is an open-source project focused on urban greening and carbon-neutrality education. It uses visual analysis and data-based estimates to provide preliminary greening advice for planners and environmental enthusiasts.',
+      '我们诚邀您加入我们的开源社区，共同开发和完善这个项目。无论您是程序员、设计师、环保专家还是对绿色未来充满热情的普通人，都可以为项目贡献自己的力量。': 'You are welcome to join the community and help improve the project. Developers, designers, environmental specialists, and anyone passionate about a greener future can contribute.',
+      '邮箱：': 'Email:',
+      '欢迎发送邮件咨询或加入我们的开发团队！': 'Email us with questions or to ask about joining the development team.',
+      '贡献代码和功能': 'Contribute code and features',
+      '提供使用反馈和建议': 'Share feedback and suggestions',
+      '分享项目给更多人': 'Share the project with others',
+      '参与社区讨论和活动': 'Join community discussions and activities',
+      '1. 碳达峰碳中和目标': '1. Carbon-Peak and Carbon-Neutrality Goals',
+      '根据《国务院关于加快建立健全绿色低碳循环发展经济体系的指导意见》，我国力争2030年前实现碳达峰，2060年前实现碳中和。': 'According to the State Council guidance on establishing a green, low-carbon, and circular economy, China aims to peak carbon emissions before 2030 and achieve carbon neutrality before 2060.',
+      '2. 城市绿化政策': '2. Urban Greening Policy',
+      '《城市绿化条例》规定，城市人民政府应当将城市绿化建设纳入国民经济和社会发展计划，提高城市绿化覆盖率和绿化质量。': 'The Regulations on Urban Greening require local governments to include urban greening in economic and social development plans and to improve both coverage and quality.',
+      '3. 碳汇能力建设': '3. Carbon-Sink Capacity',
+      '《关于完善生态保护补偿制度的意见》提出，要加强森林、草原、湿地等生态系统的保护和修复，提高生态系统碳汇能力。': 'Policy guidance on ecological protection compensation calls for stronger protection and restoration of forests, grasslands, wetlands, and other ecosystems to improve carbon-sink capacity.',
+      '4. 绿色建筑标准': '4. Green Building Standards',
+      '《绿色建筑评价标准》要求，新建建筑应当符合绿色建筑标准，提高建筑节能水平，减少碳排放。': 'The Assessment Standard for Green Building promotes energy-efficient new buildings and lower carbon emissions.',
+      '5. 公众参与机制': '5. Public Participation',
+      '《环境保护公众参与办法》鼓励公众参与环境保护决策，推动形成全社会共同参与的绿色低碳发展格局。': 'Measures for Public Participation in Environmental Protection encourage public involvement in environmental decision-making and broader participation in green, low-carbon development.',
+      '核心测算的图片识别主要在您的浏览器本地完成，不上传至核心测算后端。使用智能助手时，您输入的文字及必要上下文会发送至后端模型接口；使用论坛时，帖子、评论和发布的图片会传输至 Supabase 云服务并保存。请勿提交身份证号、电话号码、住址等敏感个人信息。如需反馈隐私问题或申请处理相关内容，请发送邮件至': 'Core-analysis images are processed mainly in your browser and are not uploaded to the core-analysis backend. When you use the AI assistant, your text and necessary context are sent to the backend model service. Forum posts, comments, and published images are transmitted to and stored by Supabase. Do not submit sensitive personal information such as ID numbers, phone numbers, or home addresses. For privacy questions or content-handling requests, email',
+      'OpenCV 几何分析 (OpenCV Geometric Analysis)：': 'OpenCV Geometric Analysis:',
+      '采用 OpenCV.js 库进行图纸几何分析，包括灰度转换、边缘检测（Canny）、轮廓查找和颜色空间转换（RGB 到 HSV）。技术参考：OpenCV 官方文档和 Bradski, G. (2000) "The OpenCV Library"。': 'Uses OpenCV.js for blueprint geometry analysis, including grayscale conversion, Canny edge detection, contour extraction, and RGB-to-HSV color conversion. References: the OpenCV documentation and Bradski, G. (2000), “The OpenCV Library.”',
+      '碳汇估算逻辑 (Carbon Sequestration)：': 'Carbon-Sequestration Estimate:',
+      '遵循 IPCC《国家温室气体清单指南》和中国林业行业标准《LY/T 2988-2018 森林固碳压力评估技术规范》。采用"基础值 + 修正系数"法，模拟植物光合作用模型，温度、降水系数参考 CASA 模型。': 'Uses a simplified base-value-plus-adjustment-factor method informed by IPCC greenhouse-gas inventory guidance and related forestry references. Temperature and rainfall act as illustrative adjustment factors; this is not a certified carbon-accounting model.',
+      '植物筛选与气候匹配 (Plant Selection)：': 'Plant Selection and Climate Matching:',
+      '依据《GB 50178-93 建筑气候区划标准》，遵循"适地适树"原则，匹配当地气候带与物种的耐寒性/耐旱性。': 'Uses building-climate regions and the principle of matching species to site conditions to compare local climate with cold and drought tolerance.',
+      '需水量与水资源评价 (Water Requirement)：': 'Water Requirement:',
+      '参考中国 400mm 及 800mm 等降水量线（中国地理学界公认的湿润、半湿润与半干旱地区分界线），以及《GB/T 50363-2018 节水灌溉工程技术标准》。': 'Uses the 400 mm and 800 mm annual-rainfall thresholds as broad climate-zone references, together with water-saving irrigation guidance. Site-specific irrigation still requires professional review.',
+      '布局建议与规划术语 (Layout Suggestions)：': 'Layout Suggestions:',
+      '依据《国务院办公厅关于推进海绵城市建设的指导意见》和《GB/T 51346-2019 城市绿地规划标准》，参考"景观生态学"中的"斑块-廊道-基质"模型。': 'Draws on sponge-city guidance, urban green-space planning references, and the patch–corridor–matrix concept from landscape ecology.',
+      '经济收益与市场估值 (Economic ROI)：': 'Economic Value and ROI:',
+      '采用展示型环境价值评估口径，将维护成本、生态效益和潜在景观价值转化为便于理解的参考描述；正式投资测算需使用最新市场价格和项目成本数据复核。': 'Presents maintenance cost, ecological benefits, and potential landscape value as illustrative reference descriptions. Formal investment analysis must use current market prices and verified project-cost data.',
+      '分析中...': 'Analyzing...',
       '正在加载 DeepLab v3 语义分割模型...': 'Loading the DeepLab v3 semantic segmentation model...',
       '未选择城市': 'No city selected',
       '请在地图上选择位置': 'Please select a location',
@@ -5661,6 +5704,87 @@
       return plantDatabase[climate]?.[goal] || plantDatabase[climate]?.balance || { plants: "本地常见树种", benefit: "适应性强，易于管理。" };
     }
 
+    function getEnglishGreenPlanDisplay(climate, soil, goal, rainfall) {
+      const recommendations = {
+        subtropical: {
+          eco: { plants: 'Large-leaved Banyan, Highland Fig, Chinese Banyan', benefit: 'Dense canopies provide strong carbon sequestration and urban shade, with moderate maintenance needs.' },
+          economy: { plants: 'Camphor Tree, Sweet Osmanthus, Agarwood', benefit: 'These species offer potential timber, fragrance, or landscape value; actual returns depend on local markets and management.' },
+          balance: { plants: 'Yulan Magnolia, Orchid Tree, Bishop Wood', benefit: 'A balanced mix of carbon sequestration and seasonal landscape value.' },
+          beauty: { plants: 'Royal Poinciana, Kapok, Bougainvillea', benefit: 'Rich seasonal color and strong ornamental value for urban landscapes.' }
+        },
+        temperate: {
+          eco: { plants: 'London Plane, Golden Rain Tree, Chinese White Poplar', benefit: 'Fast growth and broad canopies support dust interception and urban ecological functions.' },
+          economy: { plants: 'Ginkgo, Chinese Scholar Tree, Ash', benefit: 'Hardy species with low long-term pest pressure and potential landscape or material value.' },
+          balance: { plants: 'Crabapple, Cherry Blossom, Maple', benefit: 'Strong spring and autumn scenery suitable for public-space and visitor-oriented planting.' },
+          beauty: { plants: 'Peony, Chinese Rose, Forsythia', benefit: 'Long flowering periods and varied colors provide strong ornamental value.' }
+        },
+        tropical: {
+          eco: { plants: 'Coconut Palm, Mango Tree, Royal Poinciana', benefit: 'Combines warm-climate adaptability with shade and potential fruit value.' },
+          economy: { plants: 'Rubber Tree, Oil Palm, Cashew', benefit: 'Potentially valuable commercial species where local climate and regulations permit.' },
+          balance: { plants: 'Frangipani, Ixora, Chinese Hibiscus', benefit: 'Distinct tropical character with balanced ecological and landscape value.' },
+          beauty: { plants: 'Bougainvillea, Frangipani, Rose of Sharon', benefit: 'Bright colors and long flowering periods create a strong tropical character.' }
+        },
+        cold: {
+          eco: { plants: 'Spruce, Fir, Larch', benefit: 'Cold-hardy species with relatively stable carbon-sequestration potential.' },
+          economy: { plants: 'Birch, Korean Pine, Scots Pine', benefit: 'Cold-climate adaptability with potential timber and landscape value.' },
+          balance: { plants: 'Siberian Crabapple, Bird Cherry, Rowan', benefit: 'Combines ecological resilience with seasonal landscape value.' },
+          beauty: { plants: 'Dahurian Rhododendron, Forsythia, Flowering Almond', benefit: 'Early spring flowering provides a clear seasonal landscape effect.' }
+        }
+      };
+      const recommendation = recommendations[climate]?.[goal] || recommendations[climate]?.balance || {
+        plants: 'Common locally adapted trees',
+        benefit: 'Locally adapted species are generally easier to establish and maintain.'
+      };
+
+      const roiRanges = {
+        economy: ['18–25%', 'CNY 2,500–3,800 per mu'],
+        balance: ['12–18%', 'CNY 1,800–2,500 per mu'],
+        eco: ['8–12%', 'CNY 1,200–1,800 per mu'],
+        beauty: ['10–15%', 'CNY 1,500–2,200 per mu']
+      };
+      const [irr, marketValue] = roiRanges[goal] || roiRanges.balance;
+
+      let labor = 'moderate';
+      let water = 'moderate';
+      if (soil === 'sandy') {
+        labor = 'moderately high';
+        water = 'high';
+      } else if (soil === 'clay') {
+        labor = 'high';
+      }
+      if (climate === 'cold') {
+        labor = 'high';
+        water = 'low';
+      } else if (climate === 'tropical') {
+        labor = 'moderate';
+        water = 'high';
+      }
+
+      const density = goal === 'eco'
+        ? 'Biomass-density target: 2.5 m plant spacing × 3 m row spacing, about 1,333 plants/ha'
+        : goal === 'economy'
+          ? 'Biomass-density target: 3.5 m plant spacing × 4 m row spacing, about 714 plants/ha'
+          : 'Biomass-density target: 3 m plant spacing × 3.5 m row spacing, about 952 plants/ha';
+
+      const layout = goal === 'eco'
+        ? 'urban heat-island mitigation and carbon-buffer zones'
+        : goal === 'economy'
+          ? 'sponge-city filtration and landscape-value zones'
+          : goal === 'beauty'
+            ? 'landscape-value zones and biodiversity corridors'
+            : 'urban heat-island mitigation and sponge-city filtration zones';
+
+      return {
+        recommendedPlants: recommendation.plants,
+        plantBenefit: recommendation.benefit,
+        economicROI: `Illustrative asset-appreciation scenario: IRR ${irr}; reference carbon-market value ${marketValue}. These figures require current project-cost and market-data verification.`,
+        maintenanceCost: `Lifecycle O&M reference: ${labor} labor demand and ${water} water demand.`,
+        plantingDensity: density,
+        layoutSuggestion: layout,
+        waterRequirement: rainfall < 400 ? 'High' : rainfall < 800 ? 'Moderate' : 'Low'
+      };
+    }
+
     // ========== 图纸几何分析函数 (基于 OpenCV.js) ==========
     let cvInitialized = false;
     let cvReadyPromise = null;
@@ -6176,12 +6300,33 @@
           'tropical': '热带',
           'cold': '寒带'
         };
+        const climateLabelsEn = {
+          'subtropical': 'Subtropical',
+          'temperate': 'Temperate',
+          'tropical': 'Tropical',
+          'cold': 'Cold'
+        };
+        const reportInEnglish = currentLanguage === 'en';
+        const englishPlan = getEnglishGreenPlanDisplay(cityData.climate, soil, goal, cityData.rainfall);
 
         let areaInfo = '';
         if (blueprintResult.success && blueprintResult.totalGreenAreaSquareMeters > 0) {
           const estimatedTreeCount = Math.floor(blueprintResult.totalGreenAreaSquareMeters / 10);
           const totalCarbon = (estimatedTreeCount * plan.carbonAbsorption).toFixed(2);
-          areaInfo = `
+          areaInfo = reportInEnglish ? `
+            <li><strong>📐 Blueprint analysis result:</strong></li>
+            <ul>
+              <li>Detected green area: <span style="color:#1e7a45; font-weight:bold;">${blueprintResult.totalGreenAreaSquareMeters.toFixed(2)} m²</span></li>
+              <li>Green pixels: ${blueprintResult.totalGreenAreaPixels.toLocaleString()} px</li>
+              <li>Detected regions: ${blueprintResult.detectedRegions.length}</li>
+              <li>Scale: ${scalePixelsPerMeter} px/m</li>
+            </ul>
+            <li><strong>🌳 Planting plan based on blueprint area:</strong></li>
+            <ul>
+              <li>Estimated tree capacity: <span style="color:#cf1322; font-weight:bold; font-size:18px;">about ${estimatedTreeCount} trees</span></li>
+              <li>Estimated total carbon absorption: <span style="color:#1e7a45; font-weight:bold;">${totalCarbon} kg CO₂/year</span></li>
+            </ul>
+          ` : `
             <li><strong>📐 图纸分析结果 / Blueprint analysis result：</strong></li>
             <ul>
               <li>检测到的绿地面积 / Detected green area：<span style="color:#1e7a45; font-weight:bold;">${blueprintResult.totalGreenAreaSquareMeters.toFixed(2)} m²</span></li>
@@ -6199,38 +6344,41 @@
 
         const reportData = cityBpSelectedFiles.map(f => {
             const safeFileName = escapeHTML(f.file.name);
-            const safeSelectedCity = escapeHTML(selectedCity);
-            const safeClimateLabel = escapeHTML(climateLabels[cityData.climate] || cityData.climate);
+            const safeSelectedCity = escapeHTML(reportInEnglish ? getCityDisplayName(selectedCity) : selectedCity);
+            const safeClimateLabel = escapeHTML(reportInEnglish ? (climateLabelsEn[cityData.climate] || cityData.climate) : (climateLabels[cityData.climate] || cityData.climate));
             const safeSoilLabel = escapeHTML(soilLabel);
             const safeGoalLabel = escapeHTML(goalLabel);
-            const safeRecommendedPlants = escapeHTML(plan.recommendedPlants);
-            const safeFirstPlant = escapeHTML(plan.recommendedPlants.split('、')[0] || plan.recommendedPlants);
-            const safePlantBenefit = escapeHTML(plan.plantBenefit);
-            const safeEconomicROI = escapeHTML(plan.economicROI);
-            const safeMaintenanceCost = escapeHTML(plan.maintenanceCost);
-            const safePlantingDensity = escapeHTML(plan.plantingDensity);
-            const safeWaterRequirement = escapeHTML(plan.waterRequirement);
-            const safeLayoutSuggestion = escapeHTML(plan.layoutSuggestion);
+            const displayedPlan = reportInEnglish ? englishPlan : plan;
+            const safeRecommendedPlants = escapeHTML(displayedPlan.recommendedPlants);
+            const safeFirstPlant = escapeHTML(reportInEnglish
+              ? (displayedPlan.recommendedPlants.split(',')[0] || displayedPlan.recommendedPlants)
+              : (displayedPlan.recommendedPlants.split('、')[0] || displayedPlan.recommendedPlants));
+            const safePlantBenefit = escapeHTML(displayedPlan.plantBenefit);
+            const safeEconomicROI = escapeHTML(displayedPlan.economicROI);
+            const safeMaintenanceCost = escapeHTML(displayedPlan.maintenanceCost);
+            const safePlantingDensity = escapeHTML(displayedPlan.plantingDensity);
+            const safeWaterRequirement = escapeHTML(displayedPlan.waterRequirement);
+            const safeLayoutSuggestion = escapeHTML(displayedPlan.layoutSuggestion);
             return `
               <div class="result-item" style="border-left: 5px solid #4a90e2;">
-                <h4 style="color:#296bb8;">${safeFileName} - 绿化建议方案 / Greening Advice Plan</h4>
+                <h4 style="color:#296bb8;">${safeFileName} - ${reportInEnglish ? 'Greening Advice Plan' : '绿化建议方案'}</h4>
                 <ul>
-                  <li><strong>所选位置 / Selected location：</strong>${safeSelectedCity}</li>
-                  <li><strong>环境参数 / Environmental parameters：</strong>${safeClimateLabel} | ${cityData.rainfall}mm/年 / mm/year | ${cityData.temperature}°C | ${safeSoilLabel}</li>
-                  <li><strong>优化目标 / Optimization goal：</strong>${safeGoalLabel}</li>
+                  <li><strong>${reportInEnglish ? 'Selected location:' : '所选位置：'}</strong>${safeSelectedCity}</li>
+                  <li><strong>${reportInEnglish ? 'Environmental parameters:' : '环境参数：'}</strong>${safeClimateLabel} | ${cityData.rainfall} ${reportInEnglish ? 'mm/year' : 'mm/年'} | ${cityData.temperature}°C | ${safeSoilLabel}</li>
+                  <li><strong>${reportInEnglish ? 'Optimization goal:' : '优化目标：'}</strong>${safeGoalLabel}</li>
                   ${areaInfo}
-                  <li><strong>推荐物种 / Recommended species：</strong><span style="color:#cf1322; font-weight:bold; font-size:18px;">${safeRecommendedPlants}</span></li>
-                  <li><strong>预期碳吸收（单棵） / Expected carbon absorption per tree：</strong><span style="color:var(--primary); font-weight:bold;">${plan.carbonAbsorption} kg CO₂/棵/年 / kg CO₂/tree/year</span></li>
-                  <li><strong>物种优势 / Species advantages：</strong>${safePlantBenefit}</li>
-                  <li><strong>经济收益预估 / Estimated economic value：</strong>${safeEconomicROI}</li>
-                  <li><strong>维护成本 / Maintenance cost：</strong>${safeMaintenanceCost}</li>
-                  <li><strong>种植密度建议 / Planting density advice：</strong>${safePlantingDensity}</li>
-                  <li><strong>需水量 / Water requirement：</strong>${safeWaterRequirement}（注：400mm 和 800mm 的阈值参考常见地理分区经验，用于快速判断补水压力；实际灌溉仍需结合场地排水、植物规格和养护条件复核。 / Note: the 400mm and 800mm thresholds are reference climate-zone rules for estimating irrigation pressure. Actual irrigation should be reviewed with site drainage, plant size, and maintenance conditions.）</li>
-                  <li><strong>布局建议 / Layout advice：</strong>GreenVision 会结合项目位置、土壤属性、优化目标和图纸识别结果生成初步布局建议。根据本次分析，建议在${safeLayoutSuggestion}区域采用${safePlantingDensity}种植，优先考虑${safeFirstPlant}作为主要树种之一，以提升方案的碳吸收和场地适应性。 / GreenVision combines project location, soil, goals, and blueprint analysis to generate preliminary layout advice. Based on this analysis, use ${safePlantingDensity} in the ${safeLayoutSuggestion} area and prioritize ${safeFirstPlant} as one main species.</li>
+                  <li><strong>${reportInEnglish ? 'Recommended species:' : '推荐物种：'}</strong><span style="color:#cf1322; font-weight:bold; font-size:18px;">${safeRecommendedPlants}</span></li>
+                  <li><strong>${reportInEnglish ? 'Expected carbon absorption per tree:' : '预期碳吸收（单棵）：'}</strong><span style="color:var(--primary); font-weight:bold;">${plan.carbonAbsorption} ${reportInEnglish ? 'kg CO₂/tree/year' : 'kg CO₂/棵/年'}</span></li>
+                  <li><strong>${reportInEnglish ? 'Species advantages:' : '物种优势：'}</strong>${safePlantBenefit}</li>
+                  <li><strong>${reportInEnglish ? 'Estimated economic value:' : '经济收益预估：'}</strong>${safeEconomicROI}</li>
+                  <li><strong>${reportInEnglish ? 'Maintenance cost:' : '维护成本：'}</strong>${safeMaintenanceCost}</li>
+                  <li><strong>${reportInEnglish ? 'Planting density advice:' : '种植密度建议：'}</strong>${safePlantingDensity}</li>
+                  <li><strong>${reportInEnglish ? 'Water requirement:' : '需水量：'}</strong>${safeWaterRequirement}${reportInEnglish ? ' (The 400 mm and 800 mm thresholds are reference climate-zone rules for estimating irrigation pressure. Verify actual irrigation needs against site drainage, plant size, and maintenance conditions.)' : '（注：400mm 和 800mm 的阈值参考常见地理分区经验，用于快速判断补水压力；实际灌溉仍需结合场地排水、植物规格和养护条件复核。）'}</li>
+                  <li><strong>${reportInEnglish ? 'Layout advice:' : '布局建议：'}</strong>${reportInEnglish ? `GreenVision combines project location, soil, goals, and blueprint analysis to generate preliminary layout advice. Use ${safePlantingDensity} in ${safeLayoutSuggestion}, and prioritize ${safeFirstPlant} as one of the main species.` : `GreenVision 会结合项目位置、土壤属性、优化目标和图纸识别结果生成初步布局建议。根据本次分析，建议在${safeLayoutSuggestion}区域采用${safePlantingDensity}种植，优先考虑${safeFirstPlant}作为主要树种之一，以提升方案的碳吸收和场地适应性。`}</li>
                 </ul>
 
                 <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
-                  <h5 style="color:#296bb8; margin-bottom: 15px;">科学依据与标准引用 / Scientific Basis and Standard References</h5>
+                  <h5 style="color:#296bb8; margin-bottom: 15px;">${reportInEnglish ? 'Scientific Basis and Standard References' : '科学依据与标准引用'}</h5>
                   <ul style="font-size: 14px; line-height: 1.6;">
                     <li><strong><a href="#algorithm-model" onclick="navigateToView('data-view'); scrollToSection('algorithm-model'); return false;" style="color: #296bb8; text-decoration: none; border-bottom: 1px dashed #296bb8;">OpenCV 几何分析 (OpenCV Geometric Analysis)：</a></strong>采用 OpenCV.js 库进行图纸几何分析，包括灰度转换、边缘检测（Canny）、轮廓查找和颜色空间转换（RGB 到 HSV）。技术参考：OpenCV 官方文档和 Bradski, G. (2000) "The OpenCV Library"。</li>
                     <li><strong><a href="#algorithm-model" onclick="navigateToView('data-view'); scrollToSection('algorithm-model'); return false;" style="color: #296bb8; text-decoration: none; border-bottom: 1px dashed #296bb8;">碳汇估算逻辑 (Carbon Sequestration)：</a></strong>遵循 IPCC《国家温室气体清单指南》和中国林业行业标准《LY/T 2988-2018 森林固碳压力评估技术规范》。采用"基础值 + 修正系数"法，模拟植物光合作用模型，温度、降水系数参考 CASA 模型。</li>
@@ -6810,15 +6958,15 @@
       }
 
       if (message.includes('软件') || message.includes('系统') || message.includes('平台') || message.includes('这个工具') || message.includes('这东西')) {
-        return 'GreenVision是一个专注于城市绿化和碳中和的智能分析平台。我们提供两大核心功能：1）核心测算：通过上传生态照片分析植被覆盖并计算碳吸收量；2）图纸绿化建议：基于工程图纸和地理位置提供详细的绿化规划方案。所有数据处理都在本地完成，保护您的隐私。';
+        return 'GreenVision 是一个面向教学展示和初步比较的城市绿化分析工具。两项主要功能是：1）在浏览器中识别生态照片并估算植被覆盖与碳吸收量；2）根据工程图纸、用户选择的城市和土壤参数生成初步绿化建议。核心图片识别主要在本地完成；智能助手和论坛属于联网功能。';
       }
 
       if (message.includes('网站') || message.includes('能干嘛') || message.includes('能做什么') || message.includes('用来做什么') || message.includes('有什么用')) {
-        return 'GreenVision网站是一个城市绿化和碳中和智能分析平台，主要功能包括：\n1. 核心测算：上传生态照片，分析植被覆盖情况，计算碳吸收量\n2. 图纸绿化建议：上传工程图纸，选择地理位置，获取专业的绿化规划方案\n3. 植物推荐：根据地理位置、土壤类型和优化目标推荐适合的植物\n4. 维护成本估算：为绿化方案提供维护成本分析\n无论您是城市规划者、环保爱好者还是普通用户，都可以使用我们的工具来了解和改善城市绿化。';
+        return 'GreenVision 网站用于城市绿化的教学演示和初步方案比较，主要功能包括：\n1. 核心测算：上传生态照片，估算植被覆盖和碳吸收量\n2. 图纸绿化建议：上传工程图纸并选择城市，获得初步绿化建议\n3. 植物推荐：按预设城市气候、土壤类型和优化目标筛选候选植物\n4. 维护成本估算：按内置参数给出参考值\n这些结果不能替代现场调查、园林设计或正式碳核算。';
       }
 
       if (message.includes('做什么') || message.includes('是做什么的') || message.includes('是干什么的')) {
-        return 'GreenVision是一个专注于城市绿化和碳中和的智能分析平台。我们的主要功能是帮助用户分析植被覆盖情况、计算碳吸收量，并提供专业的绿化规划方案。无论您是想了解自己周边的绿化情况，还是需要为项目做绿化规划，我们都能为您提供科学的分析和建议。';
+        return 'GreenVision 主要用于从照片中估算植被覆盖和碳吸收量，并依据图纸与用户输入生成初步绿化建议。它适合课堂演示、公众科普和方案比较；正式项目仍需现场调查和专业人员复核。';
       }
 
       if (message.includes('开始') || message.includes('怎么开始') || message.includes('如何开始') || message.includes('第一次使用')) {
@@ -6826,11 +6974,11 @@
       }
 
       if (message.includes('为什么需要') || message.includes('为什么用') || message.includes('有必要吗')) {
-        return 'GreenVision的价值在于：\n1. 科学分析：基于专业算法提供准确的碳吸收测算\n2. 个性化建议：根据实际情况定制绿化方案\n3. 数据支持：为城市规划和环保决策提供数据支撑\n4. 易于使用：简单的操作流程，无需专业知识\n5. 隐私保护：所有数据本地处理，安全可靠\n无论是为了响应碳中和政策，还是提升城市绿化质量，GreenVision都能为您提供有力的工具支持。';
+        return 'GreenVision 的价值在于：\n1. 把图像中的植被区域转成便于讨论的覆盖率和估算值\n2. 根据用户输入生成可比较的初步建议\n3. 操作简单，适合课堂展示和公众科普\n4. 核心图片识别主要在浏览器本地完成\n需要注意：估算会受图片质量、比例尺和内置系数影响，不能直接作为规划审批、工程设计或碳交易依据；助手和论坛功能会联网。';
       }
 
       if (message.includes('适合') || message.includes('谁可以用') || message.includes('谁能用') || message.includes('面向')) {
-        return 'GreenVision适合以下用户使用：\n1. 城市规划者：进行城市绿化规划和碳汇能力评估\n2. 环保工作者：监测和分析植被碳吸收情况\n3. 房地产开发商：为项目做绿化设计和成本估算\n4. 园林设计师：获取专业的植物推荐和规划建议\n5. 普通市民：了解周边环境的绿化情况和碳吸收能力\n无论您是什么身份，只要关注城市绿化和环境保护，都可以从GreenVision中获益。';
+        return 'GreenVision 适合学生、教师、环保社团和普通公众用于课堂演示、科普记录及早期方案比较。规划、工程或碳核算从业者也可以把它作为讨论起点，但不能把结果直接当作专业设计、监测结论或正式核算报告。';
       }
 
       if (message.includes('好处') || message.includes('优势') || message.includes('优点') || message.includes('益处')) {
@@ -6842,7 +6990,7 @@
       }
 
       if (message.includes('城市') || message.includes('详细规划') || message.includes('图纸绿化建议') || message.includes('图纸') || message.includes('绿建规划') || message.includes('规划')) {
-        return '图纸绿化建议功能提供详细的规划方案，需要您上传工程图纸并在地图上选择位置，系统会自动分析气候、降水、温度等环境参数。点击导航栏的"图纸绿化建议"即可使用。';
+        return '图纸绿化建议功能会读取上传的工程图纸，并结合您从城市列表中选择的位置、土壤类型、比例尺和优化目标生成初步建议。城市气候参数来自网页内置的参考值，不是实时气象数据，也不能替代现场勘察。';
       }
 
       if (message.includes('教程') || message.includes('帮助') || message.includes('使用') || message.includes('怎么用') || message.includes('如何使用')) {
@@ -6850,7 +6998,7 @@
       }
 
       if (message.includes('科学') || message.includes('依据') || message.includes('算法')) {
-        return '我们的算法基于植被形态学映射和碳吸收预估模型，所有测算都在本地进行，保护您的隐私。点击"科学依据"页面了解更多详情。';
+        return '核心照片功能使用浏览器端语义分割与简化碳吸收系数进行辅助估算；图纸功能使用颜色和形态特征识别候选绿地区域。模型结果会受光线、遮挡、图纸配色和比例尺影响。智能助手和论坛会连接网络服务，详情可查看“科学依据”和隐私说明。';
       }
 
       if (message.includes('维护成本') || message.includes('养护') || message.includes('成本')) {
@@ -6874,15 +7022,15 @@
       }
 
       if (message.includes('数据来源') || message.includes('数据') || message.includes('数据库') || message.includes('哪里来的') || message.includes('来源')) {
-        return '我们的数据来源包括：\n1. 植被碳吸收数据：基于国内外权威生态学研究机构公开的碳吸收速率数据\n2. 植物数据库：整合了常见植物的生长特性、适应性、维护成本等信息\n3. 气候环境数据：结合地理位置获取当地的气候、降水、温度等环境参数\n4. 土壤数据：参考国家土壤普查数据和地质研究资料\n所有数据都经过专业验证，确保测算结果的科学性和准确性。';
+        return '页面使用内置的植被碳吸收系数、植物候选表、城市气候参考值和维护成本参数，并在“科学依据”页列出方法说明与参考资料。它没有接入实时气象或土壤普查数据库，也未经过正式碳核算认证，因此输出属于教学和初步比较用的辅助估算。';
       }
 
       if (message.includes('碳吸收量') || message.includes('吸碳') || message.includes('固碳') || message.includes('碳汇')) {
-        return '碳吸收量是指植物通过光合作用吸收大气中二氧化碳的量。不同植物的碳吸收能力差异很大：\n- 速生乔木（如杨树）：每年每棵可吸收约10-20kg CO₂\n- 灌木：每年每棵可吸收约2-5kg CO₂\n- 草坪：每年每平方米可吸收约2-4kg CO₂\n我们的核心测算功能可以基于您上传的照片自动分析植被覆盖情况，并估算整体的碳吸收量。';
+        return '植物会通过光合作用吸收二氧化碳，但实际净碳汇受树种、树龄、胸径、气候、土壤、养护以及生命周期排放等因素影响。GreenVision 先识别图片中的植被覆盖，再用内置简化系数给出参考估算；该数值不是对具体树木的实测结果，也不能用于正式碳核算。';
       }
 
       if (message.includes('碳中和') || message.includes('碳达峰') || message.includes('碳排放') || message.includes('减碳')) {
-        return '碳中和是指通过植树造林、节能减排等方式，抵消自身产生的二氧化碳排放量，实现二氧化碳的"零排放"。碳达峰则是指碳排放量达到峰值后不再增长，开始逐步下降。我国承诺2030年前实现碳达峰，2060年前实现碳中和。城市绿化是实现碳中和的重要途径之一，GreenVision致力于帮助城市提升绿化质量和碳汇能力。';
+        return '碳中和通常是指在一定边界和时期内，先尽可能减少温室气体排放，再用经核算的清除量或抵消量平衡剩余排放，达到净零，而不是完全不产生排放。碳达峰是排放量达到峰值后进入持续下降阶段。我国提出力争2030年前实现碳达峰、2060年前实现碳中和。城市绿化可以贡献生态碳汇，但不能替代源头减排。';
       }
 
       if (message.includes('气候变化') || message.includes('全球变暖') || message.includes('温室效应') || message.includes('环保')) {
@@ -6902,23 +7050,23 @@
       }
 
       if (message.includes('价格') || message.includes('收费') || message.includes('免费') || message.includes('费用') || message.includes('付费')) {
-        return 'GreenVision致力于推广城市绿化和碳中和理念，基础功能可以免费使用。我们提供不同级别的服务：\n- 基础版：核心测算功能免费使用\n- 专业版：包含图纸绿化建议等高级功能\n具体收费情况请点击导航栏的"关于我们"或"联系客服"了解详情。';
+        return '当前网页没有设置付费流程、专业版套餐或经过确认的收费信息；请以项目发布者实际提供的版本说明为准。';
       }
 
       if (message.includes('隐私') || message.includes('安全') || message.includes('保密') || message.includes('数据安全')) {
-        return '我们非常重视用户隐私保护：\n1. 核心测算的图片识别主要在浏览器本地完成\n2. 智能助手问答会发送文字问题到后端助手接口\n3. 论坛发帖和图片发布会连接 Supabase 云服务\n4. 正式使用前，建议按实际部署补充完整隐私说明和数据保留规则\n您可以根据功能场景选择是否使用联网能力。';
+        return 'GreenVision 会根据功能采用不同的数据处理方式：\n1. 核心测算的图片识别主要在您的浏览器本地完成，不上传至核心测算后端\n2. 使用智能助手时，您输入的文字及必要上下文会发送至后端模型接口\n3. 使用论坛时，帖子、评论和发布的图片会传输至 Supabase 云服务并保存\n请勿提交身份证号、电话号码、住址等敏感个人信息。如需反馈隐私问题或申请处理相关内容，请发送邮件至 greenvision2026@qq.com。';
       }
 
       if (message.includes('联系') || message.includes('客服') || message.includes('反馈') || message.includes('建议') || message.includes('问题反馈')) {
-        return '如果您有任何问题或建议，欢迎通过以下方式联系我们：\n- 邮箱：Greenvision@qq.com\n- 官方网站：www.greenvision.cn\n我们随时恭候您的来信，会尽快回复您的问题。';
+        return '如有使用问题、改进建议或隐私相关需求，请发送邮件至 greenvision2026@qq.com。';
       }
 
       if (message.includes('开源') || message.includes('github') || message.includes('代码') || message.includes('贡献')) {
-        return 'GreenVision是一个开源项目，我们欢迎各界人士参与贡献。您可以：\n1. 在GitHub上查看和fork我们的代码\n2. 提交Bug修复或新功能Pull Request\n3. 完善文档和教程\n4. 分享项目给更多人\n点击导航栏的"开源共创"了解更多参与方式。';
+        return '当前网页没有提供可核验的公开代码仓库链接，因此不能确认其开源发布状态。若项目之后公开仓库，应以页面上实际公布的许可证和仓库地址为准。';
       }
 
       if (message.includes('天气') || message.includes('温度') || message.includes('降水') || message.includes('气候')) {
-        return '系统会结合您选择的地理位置自动获取当地的气候数据，包括：\n- 年平均温度和降水量\n- 季节性温度变化\n- 极端天气情况\n这些数据会影响植物推荐和绿化方案的设计，确保所选植物能适应当地气候条件。';
+        return '系统会按您选择的城市读取网页内置的年均温度、降水量等参考参数，用于初步植物筛选。它不会自动获取实时天气、季节变化或极端天气预报；具体项目仍需查询当地权威气象资料并进行现场适生性评估。';
       }
 
       if (message.includes('照片分析') || message.includes('图像识别') || message.includes('ai识别') || message.includes('怎么识别的')) {
@@ -6946,7 +7094,7 @@
           <p style="margin-bottom: 20px;">GreenVision 是一个致力于推动城市绿化和碳中和的开源项目。我们的目标是通过智能算法和数据分析，为城市规划者和环保爱好者提供科学的绿化建议，助力实现碳达峰和碳中和目标。</p>
           <p style="margin-bottom: 20px;">我们诚邀您加入我们的开源社区，共同开发和完善这个项目。无论您是程序员、设计师、环保专家还是对绿色未来充满热情的普通人，都可以为项目贡献自己的力量。</p>
           <h3 style="margin-top: 30px; margin-bottom: 15px;">联系方式</h3>
-          <p style="margin-bottom: 10px;">邮箱：<strong>Greenvision@qq.com</strong></p>
+          <p style="margin-bottom: 10px;">邮箱：<strong>greenvision2026@qq.com</strong></p>
           <p style="margin-bottom: 30px;">欢迎发送邮件咨询或加入我们的开发团队！</p>
           <div style="background: #f5f5f5; padding: 20px; border-radius: 10px;">
             <h4 style="margin-bottom: 15px;">如何参与</h4>
@@ -6980,7 +7128,7 @@
           <p style="margin-bottom: 30px;">《环境保护公众参与办法》鼓励公众参与环境保护决策，推动形成全社会共同参与的绿色低碳发展格局。</p>
           <div style="background: #f5f5f5; padding: 20px; border-radius: 10px;">
             <h4 style="margin-bottom: 15px;">隐私保护</h4>
-            <p style="margin-bottom: 0;">核心测算的图片识别主要在浏览器本地完成；智能助手问答会连接后端接口，论坛发帖和图片发布会连接 Supabase 云服务。正式部署时，请结合实际后端、数据库和存储策略补充完整的数据保留、删除和第三方服务说明。</p>
+            <p style="margin-bottom: 0; line-height: 1.8;">核心测算的图片识别主要在您的浏览器本地完成，不上传至核心测算后端。使用智能助手时，您输入的文字及必要上下文会发送至后端模型接口；使用论坛时，帖子、评论和发布的图片会传输至 Supabase 云服务并保存。请勿提交身份证号、电话号码、住址等敏感个人信息。如需反馈隐私问题或申请处理相关内容，请发送邮件至 <strong>greenvision2026@qq.com</strong>。</p>
           </div>
         `;
         document.getElementById('modalContent').innerHTML = modalContent;
