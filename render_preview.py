@@ -1,7 +1,4 @@
 """Read-only Render preview. Run with gunicorn render_preview:app."""
-import base64
-import hmac
-import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -32,13 +29,6 @@ def app(env, start_response):
 
     if path == "/healthz":
         return reply("200 OK", b"ok")
-    password = os.environ.get("PREVIEW_PASSWORD")
-    if not password:
-        return reply("503 Service Unavailable", b"Preview disabled")
-    expected = b"Basic " + base64.b64encode(("greenvision:" + password).encode())
-    if not hmac.compare_digest(env.get("HTTP_AUTHORIZATION", "").encode(), expected):
-        return reply("401 Unauthorized", b"Login required",
-                     extra=[("WWW-Authenticate", 'Basic realm="GreenVision preview"')])
     if method not in ("GET", "HEAD") or path.startswith("/api/"):
         return reply("403 Forbidden", b'{"error":"Read-only preview"}', "application/json")
     if path not in FILES:
